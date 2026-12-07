@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suits Books | Boekhouding voor je bedrijf</title>
+<meta name="description" content="Je boekhouding op orde, elke maand. Suits Books verzorgt je boekhouding, btw-aangifte, loonadministratie en jaarrekening.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink-blue: #0d1b2a;
+    --prussian-blue: #1b263b;
+    --dusk-blue: #415a77;
+    --dusty-blue: #778da9;
+    --alabaster-grey: #e0e1dd;
+    --cream: #ffffb3;
+    --white: #ffffff;
+    --signal-green: #2f6b4f;
+    --signal-green-tint: #e2efe8;
+    --signal-red: #8c2f39;
+    --signal-red-tint: #f7e4e6;
+    --muted-on-dark: color-mix(in srgb, var(--dusty-blue) 75%, var(--alabaster-grey));
+    --radius: 12px;
+    --wrap: 1160px;
+    --ease: cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    margin: 0;
+    font-family: "Nunito Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-blue);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .btn, .price-amount, .kpi-value, nav a, .step-num {
+    font-family: "Montserrat", sans-serif;
+  }
+  h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 700; }
+  h1 { font-size: 49px; letter-spacing: -0.01em; }
+  h2 { font-size: 31px; }
+  h3 { font-size: 20px; font-weight: 600; }
+  p { margin: 0; }
+  a { color: inherit; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+  .lead { font-size: 20px; line-height: 1.5; color: var(--dusk-blue); max-width: 34em; }
+  .small { font-size: 13px; }
+  .muted { color: var(--dusk-blue); }
+  .logo svg { height: 40px; width: auto; display: block; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; padding: 12px 24px; border-radius: var(--radius);
+    font-size: 16px; font-weight: 600; text-decoration: none;
+    border: 2px solid transparent; cursor: pointer;
+    transition: transform 200ms var(--ease), background-color 200ms var(--ease);
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 3px solid var(--dusk-blue); outline-offset: 2px;
+  }
+  .btn-primary { background: var(--ink-blue); color: var(--white); }
+  .btn-primary:hover { background: var(--prussian-blue); }
+  .btn-ghost { border-color: var(--alabaster-grey); color: var(--ink-blue); background: var(--white); }
+  .btn-ghost:hover { border-color: var(--dusk-blue); }
+  .btn-cream { background: var(--cream); color: var(--ink-blue); }
+
+  /* Header */
+  header.site {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid var(--alabaster-grey);
+  }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 80px; gap: 32px; }
+  nav ul { list-style: none; display: flex; gap: 32px; margin: 0; padding: 0; }
+  nav a { font-size: 16px; font-weight: 500; text-decoration: none; color: var(--dusk-blue); }
+  nav a:hover { color: var(--ink-blue); }
+  .header-cta { padding: 8px 16px; }
+
+  /* Hero */
+  .hero { padding: 96px 0 96px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; }
+  .hero h1 { max-width: 11em; margin-bottom: 24px; }
+  .hero .actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .hero .note { margin-top: 24px; }
+
+  .panel {
+    border: 1px solid var(--alabaster-grey);
+    border-radius: var(--radius);
+    background: var(--white);
+    padding: 24px;
+    box-shadow: 0 1px 2px rgba(13,27,42,0.04), 0 12px 32px rgba(13,27,42,0.06);
+  }
+  .panel-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; border-bottom: 1px solid var(--alabaster-grey); }
+  .panel-head h3 { font-size: 16px; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--alabaster-grey); }
+  .kpi-value { font-size: 25px; font-weight: 700; display: block; }
+  .rows { list-style: none; margin: 0; padding: 8px 0 0; }
+  .rows li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--alabaster-grey); }
+  .rows li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .pill { font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 100px; white-space: nowrap; }
+  .pill-ok { background: var(--signal-green-tint); color: var(--signal-green); }
+  .pill-open { background: var(--cream); color: var(--ink-blue); }
+  .pill-late { background: var(--signal-red-tint); color: var(--signal-red); }
+
+  /* Recognition band */
+  .band { background: var(--ink-blue); color: var(--white); padding: 96px 0; }
+  .band .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .band h2 { color: var(--white); max-width: 12em; }
+  .statements p { font-size: 20px; line-height: 1.5; color: var(--muted-on-dark); }
+  .statements p + p { margin-top: 16px; }
+  .statements strong { color: var(--white); font-weight: 600; }
+  .statements .accent { color: var(--cream); }
+
+  /* Sections */
+  section.block { padding: 96px 0; }
+  section.alt { background: var(--alabaster-grey); }
+  .section-head { max-width: 40em; margin-bottom: 48px; }
+  .section-head p { margin-top: 16px; }
+
+  /* Services list */
+  .services { border-top: 1px solid var(--alabaster-grey); }
+  .service { display: grid; grid-template-columns: 280px 1fr 200px; gap: 32px; padding: 32px 0; border-bottom: 1px solid var(--alabaster-grey); align-items: baseline; }
+  .service p { max-width: 36em; }
+  .service .fact { color: var(--dusk-blue); font-size: 13px; text-align: right; }
+
+  /* Steps */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: step; }
+  .steps li { border-top: 2px solid var(--ink-blue); padding-top: 24px; }
+  .step-num { font-size: 13px; font-weight: 600; color: var(--dusk-blue); display: block; margin-bottom: 8px; }
+  .steps h3 { margin-bottom: 12px; }
+  .steps p { color: var(--prussian-blue); }
+
+  /* Pricing */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  .plan { background: var(--white); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; border: 1px solid transparent; }
+  .plan.recommended { background: var(--ink-blue); color: var(--white); }
+  .plan.recommended .muted { color: var(--muted-on-dark); }
+  .plan-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .plan .for { margin-top: 8px; min-height: 52px; }
+  .price { margin: 24px 0; padding-bottom: 24px; border-bottom: 1px solid var(--alabaster-grey); }
+  .plan.recommended .price { border-color: var(--prussian-blue); }
+  .price-amount { font-size: 39px; font-weight: 700; }
+  .plan ul { list-style: none; margin: 0 0 32px; padding: 0; flex: 1; }
+  .plan li { padding: 8px 0 8px 28px; position: relative; }
+  .plan li::before {
+    content: ""; position: absolute; left: 2px; top: 15px; width: 12px; height: 6px;
+    border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg);
+    color: var(--signal-green);
+  }
+  .plan.recommended li::before { color: var(--cream); }
+  .plan .btn { width: 100%; }
+  .pricing-note { margin-top: 32px; max-width: 48em; }
+
+  /* FAQ */
+  .faq-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; }
+  details { border-bottom: 1px solid var(--alabaster-grey); }
+  details:first-of-type { border-top: 1px solid var(--alabaster-grey); }
+  summary {
+    list-style: none; cursor: pointer; padding: 24px 40px 24px 0; position: relative;
+    font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 16px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: ""; position: absolute; right: 8px; top: 30px; width: 8px; height: 8px;
+    border-right: 2px solid var(--dusk-blue); border-bottom: 2px solid var(--dusk-blue);
+    transform: rotate(45deg); transition: transform 200ms var(--ease);
+  }
+  details[open] summary::after { transform: rotate(-135deg); top: 34px; }
+  details p { padding: 0 0 24px; color: var(--prussian-blue); max-width: 40em; }
+
+  /* Contact */
+  .contact { background: var(--ink-blue); color: var(--white); padding: 96px 0; }
+  .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .contact h2 { color: var(--white); }
+  .contact .lead { color: var(--muted-on-dark); margin-top: 16px; }
+  .contact-points { list-style: none; padding: 0; margin: 32px 0 0; }
+  .contact-points li { padding: 12px 0; border-top: 1px solid var(--prussian-blue); color: var(--muted-on-dark); }
+  .contact-points strong { color: var(--white); font-weight: 600; }
+  form.card { background: var(--prussian-blue); border-radius: var(--radius); padding: 32px; display: grid; gap: 16px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--alabaster-grey); }
+  input, select, textarea {
+    width: 100%; font: inherit; color: var(--ink-blue); background: var(--white);
+    border: 1px solid var(--alabaster-grey); border-radius: var(--radius); padding: 12px 16px;
+  }
+  textarea { min-height: 112px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-status { font-size: 13px; color: var(--muted-on-dark); min-height: 21px; }
+
+  /* Footer */
+  footer { background: var(--ink-blue); color: var(--muted-on-dark); border-top: 1px solid var(--prussian-blue); padding: 48px 0; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+  footer a { color: var(--muted-on-dark); text-decoration: none; }
+  footer a:hover { color: var(--white); }
+  footer ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 24px; flex-wrap: wrap; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    nav { display: none; }
+    .hero .wrap, .band .wrap, .faq-grid, .contact .wrap { grid-template-columns: 1fr; gap: 48px; }
+    .service { grid-template-columns: 1fr; gap: 8px; }
+    .service .fact { text-align: left; }
+    .steps, .plans { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 24px; }
+    h1 { font-size: 39px; }
+    h2 { font-size: 25px; }
+    .hero, section.block, .band, .contact { padding: 64px 0; }
+    .form-row, .kpis { grid-template-columns: 1fr; }
+    .header-cta { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Suits Books, naar boven"><svg role="img" id="suitsbooks1cblf4ea-Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460.36 168.62">
+  <title>Suits Books logo</title>
+  <defs>
+    <style>
+      .suitsbooks1cblf4ea-cls-1 {
+        fill: #1a263b;
+      }
+    </style>
+  </defs>
+  <g>
+    <path class="suitsbooks1cblf4ea-cls-1" d="M120.62,107.34c0,33.84-27.44,61.28-61.28,61.28-28.56,0-52.57-19.54-59.34-45.96l25.23-25.23c8.2,11.27,20.22,19.61,34.11,23.18h.03l49.47-49.47c7.39,10.15,11.78,22.67,11.78,36.19Z"/>
+    <path class="suitsbooks1cblf4ea-cls-1" d="M134.03,45.96l-25.19,25.19c-8.27-11.23-20.26-19.58-34.15-23.15h-.03l-49.43,49.43c-7.46-10.15-11.81-22.64-11.81-36.16C13.41,27.44,40.85,0,74.69,0c28.56,0,52.57,19.54,59.34,45.96Z"/>
+  </g>
+  <g>
+    <g>
+      <path class="suitsbooks1cblf4ea-cls-1" d="M225.98,68.78c0,13.91-11.66,22.88-30.36,22.88-20.49,0-32.9-10.62-33.35-26.47h11.96c1.2,9.27,7.78,15.55,21.23,15.55,10.77,0,17.5-4.19,17.5-12.26,0-6.13-4.04-9.27-13.16-10.92l-11.37-1.94c-15.85-2.69-23.93-9.42-23.93-20.93,0-12.86,10.32-22.58,28.56-22.58s29.46,9.42,30.51,24.97h-12.41c-.9-8.52-7.03-14.21-18.39-14.21-10.47,0-15.4,4.78-15.4,11.22,0,5.68,3.74,8.97,14.21,10.77l11.66,2.09c14.65,2.69,22.73,9.87,22.73,21.83Z"/>
+      <path class="suitsbooks1cblf4ea-cls-1" d="M238.43,62.2V14.35h12.86v44.86c0,14.36,5.38,21.08,16.15,21.08,12.86,0,20.94-9.72,21.08-29.31V14.35h12.86v75.07h-11.81v-12.71c-4.64,10.02-13.01,14.95-24.23,14.95-16.6,0-26.92-10.92-26.92-29.46Z"/>
+      <path class="suitsbooks1cblf4ea-cls-1" d="M319.96,14.35h12.86v75.07h-12.86V14.35Z"/>
+      <path class="suitsbooks1cblf4ea-cls-1" d="M358.22,68.03V25.71h-13.61v-11.37h8.22c3.89,0,5.98-2.09,5.98-5.98V.73h11.96v13.61h15.25v11.37h-15.1v47.85c0,3.29,1.35,4.49,4.64,4.49h12.71v11.37h-7.48c-15.25,0-22.58-8.08-22.58-21.38Z"/>
+      <path class="suitsbooks1cblf4ea-cls-1" d="M460.36,68.78c0,13.91-11.66,22.88-30.36,22.88-20.49,0-32.9-10.62-33.35-26.47h11.96c1.2,9.27,7.78,15.55,21.23,15.55,10.77,0,17.5-4.19,17.5-12.26,0-6.13-4.04-9.27-13.16-10.92l-11.37-1.94c-15.85-2.69-23.93-9.42-23.93-20.93,0-12.86,10.32-22.58,28.56-22.58s29.46,9.42,30.51,24.97h-12.41c-.9-8.52-7.03-14.21-18.39-14.21-10.47,0-15.4,4.78-15.4,11.22,0,5.68,3.74,8.97,14.21,10.77l11.66,2.09c14.65,2.69,22.73,9.87,22.73,21.83Z"/>
+    </g>
+    <g>
+      <path class="suitsbooks1cblf4ea-cls-1" d="M155.06,145.38v7.06h-6.05v-52.03h6.67v19c2.79-4.57,7.37-7.06,13.26-7.06,10.47,0,17.44,8.06,17.44,20.62s-6.98,20.62-17.44,20.62c-6.36,0-11.16-2.95-13.88-8.22ZM179.48,132.98c0-8.92-4.5-14.73-11.71-14.73s-12.25,5.81-12.25,14.73,4.96,14.73,12.25,14.73,11.71-5.81,11.71-14.73Z"/>
+      <path class="suitsbooks1cblf4ea-cls-1" d="M192.29,132.98c0-12.48,7.6-20.62,19.15-20.62s19.15,8.14,19.15,20.62-7.52,20.62-19.15,20.62-19.15-8.14-19.15-20.62ZM223.68,132.98c0-8.92-4.81-14.73-12.25-14.73s-12.25,5.81-12.25,14.73,4.88,14.73,12.25,14.73,12.25-5.81,12.25-14.73Z"/>
+      <path class="suitsbooks1cblf4ea-cls-1" d="M236.31,132.98c0-12.48,7.6-20.62,19.15-20.62s19.15,8.14,19.15,20.62-7.52,20.62-19.15,20.62-19.15-8.14-19.15-20.62ZM267.71,132.98c0-8.92-4.81-14.73-12.25-14.73s-12.25,5.81-12.25,14.73,4.88,14.73,12.25,14.73,12.25-5.81,12.25-14.73Z"/>
+      <path class="suitsbooks1cblf4ea-cls-1" d="M296.77,133.45l-7.91,8.22v10.78h-6.43v-52.03h6.43v33.35l19.15-20.23h8.14l-10.47,11.16c-1.32,1.39-1.47,2.71-.62,4.26l12.48,23.49h-7.44l-9.61-18.45c-.93-1.78-2.33-1.94-3.72-.54Z"/>
+      <path class="suitsbooks1cblf4ea-cls-1" d="M353.27,141.74c0,7.21-6.05,11.86-15.74,11.86-10.62,0-17.06-5.5-17.29-13.72h6.2c.62,4.81,4.03,8.06,11.01,8.06,5.58,0,9.07-2.17,9.07-6.36,0-3.18-2.09-4.81-6.82-5.66l-5.89-1.01c-8.22-1.4-12.4-4.88-12.4-10.85,0-6.67,5.35-11.71,14.81-11.71s15.27,4.88,15.82,12.95h-6.43c-.47-4.42-3.64-7.36-9.54-7.36-5.43,0-7.99,2.48-7.99,5.81,0,2.95,1.94,4.65,7.37,5.58l6.05,1.09c7.6,1.4,11.78,5.12,11.78,11.32Z"/>
+    </g>
+  </g>
+</svg></a>
+    <nav aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="#diensten">Diensten</a></li>
+        <li><a href="#werkwijze">Werkwijze</a></li>
+        <li><a href="#tarieven">Tarieven</a></li>
+        <li><a href="#vragen">Vragen</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary header-cta" href="#contact">Plan een kennismaking</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Je cijfers kloppen. Elke maand.</h1>
+        <p class="lead">Je bent ondernemer, geen boekhouder. Wij verwerken je administratie maandelijks, dienen je btw op tijd in en laten je zien waar je staat. Zodat je beslist op basis van cijfers van vorige maand, niet van vorig jaar.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact">Plan een kennismaking</a>
+          <a class="btn btn-ghost" href="#tarieven">Bekijk de tarieven</a>
+        </div>
+        <p class="note small muted">Kennismaking van 30 minuten. Vrijblijvend. Binnen één werkdag reactie.</p>
+      </div>
+
+      <div class="panel" aria-label="Voorbeeld van je maandoverzicht">
+        <div class="panel-head">
+          <h3>Jouw overzicht, november 2026</h3>
+          <span class="small muted">Bijgewerkt 5 dec</span>
+        </div>
+        <div class="kpis">
+          <div>
+            <span class="small muted">Omzet november</span>
+            <span class="kpi-value">€ 48.250</span>
+          </div>
+          <div>
+            <span class="small muted">Te betalen btw Q4</span>
+            <span class="kpi-value">€ 9.120</span>
+          </div>
+        </div>
+        <ul class="rows">
+          <li><span>Bankmutaties november verwerkt</span><span class="pill pill-ok">Klaar</span></li>
+          <li><span>Btw-aangifte Q4, uiterlijk 31 jan 2027</span><span class="pill pill-open">In voorbereiding</span></li>
+          <li><span>3 facturen ouder dan 30 dagen</span><span class="pill pill-late">Actie nodig</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="herkenning">
+    <div class="wrap">
+      <h2 id="herkenning">Een schoenendoos is geen administratie.</h2>
+      <div class="statements">
+        <p>Bonnetjes in je mail. Facturen in je app. Een bankrekening die niemand bijhoudt.</p>
+        <p>Dan wordt het januari. De btw-aangifte moet de deur uit en je zoekt drie avonden naar een factuur van augustus.</p>
+        <p><strong>Achteraf boekhouden kost je geld.</strong> Een gemiste deadline levert een boete op. Een verkeerde aftrek valt pas op bij een controle. En een liquiditeitstekort zie je pas als het er al is.</p>
+        <p class="accent">Bij ons ligt je administratie elke maand dicht. Uiterlijk de vijfde werkdag.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="diensten" aria-labelledby="diensten-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="diensten-titel">Wat we voor je regelen</h2>
+        <p class="lead">Eén team, één aanspreekpunt. Van de eerste bankmutatie tot de gedeponeerde jaarrekening.</p>
+      </div>
+      <div class="services">
+        <div class="service">
+          <h3>Boekhouding</h3>
+          <p>We koppelen je bankrekening en verwerken elke mutatie. Je inkoopfacturen stuur je door of fotografeer je. De rest boeken wij.</p>
+          <span class="fact">Maandelijks afgesloten</span>
+        </div>
+        <div class="service">
+          <h3>Btw-aangifte</h3>
+          <p>We stellen je aangifte op, controleren die tegen je boekhouding en dienen hem in. Je ziet vooraf wat je betaalt, zodat het geld klaarstaat.</p>
+          <span class="fact">Per kwartaal, vóór de laatste dag van de maand erna</span>
+        </div>
+        <div class="service">
+          <h3>Debiteurenbeheer</h3>
+          <p>Je ziet welke facturen openstaan en hoe lang al. We sturen herinneringen namens jou, zodat je zelf het gesprek met je klant goed houdt.</p>
+          <span class="fact">Signaal na 30 dagen</span>
+        </div>
+        <div class="service">
+          <h3>Loonadministratie</h3>
+          <p>Loonstroken, loonaangifte en de jaaropgaven voor je personeel. Ook als je je eerste medewerker aanneemt en niet weet waar je moet beginnen.</p>
+          <span class="fact">Maandelijkse loonaangifte</span>
+        </div>
+        <div class="service">
+          <h3>Jaarrekening en aangifte</h3>
+          <p>Omdat je boekhouding het hele jaar klopt, is de jaarrekening geen project meer. We stellen hem op, verzorgen je inkomsten- of vennootschapsbelasting en deponeren bij de KvK.</p>
+          <span class="fact">Binnen 12 maanden na boekjaareinde gedeponeerd</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="werkwijze" aria-labelledby="werkwijze-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="werkwijze-titel">Zo stap je over</h2>
+        <p class="lead">Overstappen kan op elk moment van het jaar. Je oude administratie nemen we over.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-num">Stap 1</span>
+          <h3>Kennismaking</h3>
+          <p>In 30 minuten bespreken we je bedrijf, je rechtsvorm en waar het nu knelt. Je krijgt dezelfde week een vaste prijs per maand.</p>
+        </li>
+        <li>
+          <span class="step-num">Stap 2</span>
+          <h3>Overdracht</h3>
+          <p>We vragen je administratie op bij je huidige boekhouder en koppelen je bank. Jij tekent één machtiging. Gemiddeld duurt dit twee weken.</p>
+        </li>
+        <li>
+          <span class="step-num">Stap 3</span>
+          <h3>Elke maand dicht</h3>
+          <p>Vanaf dat moment sluiten we elke maand af. Je ontvangt een kort overzicht met omzet, kosten, openstaande posten en wat er aankomt.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="tarieven" aria-labelledby="tarieven-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="tarieven-titel">Een vaste prijs per maand</h2>
+        <p class="lead">Geen uurtje-factuurtje. Je weet vooraf wat je betaalt. Heb je een BV met personeel, kies dan Groei. Daar zit de loonadministratie al in.</p>
+      </div>
+      <div class="plans">
+        <article class="plan" style="border-color: var(--alabaster-grey);">
+          <div class="plan-top"><h3>Start</h3></div>
+          <p class="for muted">Eenmanszaak of vof, tot 50 bankmutaties per maand.</p>
+          <div class="price"><span class="price-amount">€ 145</span> <span class="muted">per maand, excl. btw</span></div>
+          <ul>
+            <li>Maandelijkse boekhouding</li>
+            <li>Btw-aangifte per kwartaal</li>
+            <li>Aangifte inkomstenbelasting</li>
+            <li>Vast aanspreekpunt</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-plan="Start">Kies Start</a>
+        </article>
+
+        <article class="plan recommended">
+          <div class="plan-top"><h3>Groei</h3><span class="pill btn-cream">Ons advies voor een BV</span></div>
+          <p class="for muted">BV of holding met personeel, tot 200 bankmutaties per maand.</p>
+          <div class="price"><span class="price-amount">€ 395</span> <span class="muted">per maand, excl. btw</span></div>
+          <ul>
+            <li>Alles uit Start</li>
+            <li>Loonadministratie tot 5 medewerkers</li>
+            <li>Debiteurenbeheer en herinneringen</li>
+            <li>Jaarrekening, vennootschapsbelasting en deponering</li>
+            <li>Maandoverzicht met liquiditeitsprognose</li>
+          </ul>
+          <a class="btn btn-cream" href="#contact" data-plan="Groei">Kies Groei</a>
+        </article>
+
+        <article class="plan" style="border-color: var(--alabaster-grey);">
+          <div class="plan-top"><h3>Structuur</h3></div>
+          <p class="for muted">Meerdere entiteiten, een holdingstructuur of internationale activiteiten.</p>
+          <div class="price"><span class="price-amount">Op maat</span></div>
+          <ul>
+            <li>Alles uit Groei</li>
+            <li>Consolidatie over je entiteiten</li>
+            <li>Intercompany en management fees</li>
+            <li>Afstemming met fiscalist en jurist</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact" data-plan="Structuur">Vraag een offerte aan</a>
+        </article>
+      </div>
+      <p class="pricing-note small muted">Meer mutaties of medewerkers? Dan rekenen we vooraf uit wat het kost. Je zit nergens langer dan een jaar aan vast en zegt maandelijks op na het eerste jaar.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="vragen" aria-labelledby="vragen-titel">
+    <div class="wrap faq-grid">
+      <div>
+        <h2 id="vragen-titel">Veelgestelde vragen</h2>
+        <p class="lead" style="margin-top:16px;">Staat je vraag er niet bij? Stel hem in de kennismaking.</p>
+      </div>
+      <div>
+        <details>
+          <summary>Kan ik midden in het jaar overstappen?</summary>
+          <p>Ja. We nemen je administratie over vanaf de laatst afgesloten periode. Loopt die achter, dan werken we de achterstand eerst weg. Dat rekenen we vooraf voor je uit.</p>
+        </details>
+        <details>
+          <summary>Hoe lever ik mijn bonnen en facturen aan?</summary>
+          <p>Je stuurt ze door naar een vast mailadres of fotografeert ze met je telefoon. Papieren bonnen hoef je daarna niet meer te bewaren, de digitale versie voldoet aan de bewaarplicht van zeven jaar.</p>
+        </details>
+        <details>
+          <summary>Wat als de Belastingdienst vragen stelt?</summary>
+          <p>Dan beantwoorden wij die. We hebben de onderbouwing van elke boeking en elke aangifte, dus jij hoeft niets op te zoeken.</p>
+        </details>
+        <details>
+          <summary>Ik twijfel tussen eenmanszaak en BV. Helpen jullie daarbij?</summary>
+          <p>Ja. Boven een winst van ongeveer € 100.000 per jaar wordt een BV meestal interessant. Waar jouw omslagpunt ligt, rekenen we met je cijfers door. Voor de oprichting zelf werken we samen met Suits Formations.</p>
+        </details>
+        <details>
+          <summary>Zit ik vast aan een contract?</summary>
+          <p>Het eerste jaar wel, omdat de overdracht en inrichting tijd kosten. Daarna zeg je maandelijks op.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-titel">
+    <div class="wrap">
+      <div>
+        <h2 id="contact-titel">Plan een kennismaking</h2>
+        <p class="lead">Vertel ons kort waar je staat. We bellen je binnen één werkdag terug met een voorstel voor een moment.</p>
+        <ul class="contact-points">
+          <li><strong>30 minuten</strong>, online of op kantoor</li>
+          <li><strong>Vaste prijs</strong> dezelfde week in je mail</li>
+          <li><strong>Overstap</strong> gemiddeld binnen twee weken rond</li>
+        </ul>
+      </div>
+      <form class="card" id="contact-form" novalidate>
+        <div class="form-row">
+          <div>
+            <label for="naam">Naam</label>
+            <input id="naam" name="naam" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="bedrijf">Bedrijfsnaam</label>
+            <input id="bedrijf" name="bedrijf" autocomplete="organization">
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div>
+            <label for="telefoon">Telefoon</label>
+            <input id="telefoon" name="telefoon" type="tel" autocomplete="tel">
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="rechtsvorm">Rechtsvorm</label>
+            <select id="rechtsvorm" name="rechtsvorm">
+              <option>Eenmanszaak</option>
+              <option>Vof</option>
+              <option selected>BV</option>
+              <option>Holding met werkmaatschappij</option>
+              <option>Nog op te richten</option>
+            </select>
+          </div>
+          <div>
+            <label for="pakket">Interesse in</label>
+            <select id="pakket" name="pakket">
+              <option>Start</option>
+              <option selected>Groei</option>
+              <option>Structuur</option>
+              <option>Weet ik nog niet</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="bericht">Waar loop je nu tegenaan?</label>
+          <textarea id="bericht" name="bericht"></textarea>
+        </div>
+        <button class="btn btn-cream" type="submit">Verstuur aanvraag</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Suits Books, naar boven"><svg role="img" id="suitsbooks1cwh321a-Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460.36 168.62">
+  <title>Suits Books logo</title>
+  <defs>
+    <style>
+      .suitsbooks1cwh321a-cls-1 {
+        fill: #fff;
+      }
+    </style>
+  </defs>
+  <g>
+    <path class="suitsbooks1cwh321a-cls-1" d="M120.62,107.34c0,33.84-27.44,61.28-61.28,61.28-28.56,0-52.57-19.54-59.34-45.96l25.23-25.23c8.2,11.27,20.22,19.61,34.11,23.18h.03l49.47-49.47c7.39,10.15,11.78,22.67,11.78,36.19Z"/>
+    <path class="suitsbooks1cwh321a-cls-1" d="M134.03,45.96l-25.19,25.19c-8.27-11.23-20.26-19.58-34.15-23.15h-.03l-49.43,49.43c-7.46-10.15-11.81-22.64-11.81-36.16C13.41,27.44,40.85,0,74.69,0c28.56,0,52.57,19.54,59.34,45.96Z"/>
+  </g>
+  <g>
+    <g>
+      <path class="suitsbooks1cwh321a-cls-1" d="M225.98,68.78c0,13.91-11.66,22.88-30.36,22.88-20.49,0-32.9-10.62-33.35-26.47h11.96c1.2,9.27,7.78,15.55,21.23,15.55,10.77,0,17.5-4.19,17.5-12.26,0-6.13-4.04-9.27-13.16-10.92l-11.37-1.94c-15.85-2.69-23.93-9.42-23.93-20.93,0-12.86,10.32-22.58,28.56-22.58s29.46,9.42,30.51,24.97h-12.41c-.9-8.52-7.03-14.21-18.39-14.21-10.47,0-15.4,4.78-15.4,11.22,0,5.68,3.74,8.97,14.21,10.77l11.66,2.09c14.65,2.69,22.73,9.87,22.73,21.83Z"/>
+      <path class="suitsbooks1cwh321a-cls-1" d="M238.43,62.2V14.35h12.86v44.86c0,14.36,5.38,21.08,16.15,21.08,12.86,0,20.94-9.72,21.08-29.31V14.35h12.86v75.07h-11.81v-12.71c-4.64,10.02-13.01,14.95-24.23,14.95-16.6,0-26.92-10.92-26.92-29.46Z"/>
+      <path class="suitsbooks1cwh321a-cls-1" d="M319.96,14.35h12.86v75.07h-12.86V14.35Z"/>
+      <path class="suitsbooks1cwh321a-cls-1" d="M358.22,68.03V25.71h-13.61v-11.37h8.22c3.89,0,5.98-2.09,5.98-5.98V.73h11.96v13.61h15.25v11.37h-15.1v47.85c0,3.29,1.35,4.49,4.64,4.49h12.71v11.37h-7.48c-15.25,0-22.58-8.08-22.58-21.38Z"/>
+      <path class="suitsbooks1cwh321a-cls-1" d="M460.36,68.78c0,13.91-11.66,22.88-30.36,22.88-20.49,0-32.9-10.62-33.35-26.47h11.96c1.2,9.27,7.78,15.55,21.23,15.55,10.77,0,17.5-4.19,17.5-12.26,0-6.13-4.04-9.27-13.16-10.92l-11.37-1.94c-15.85-2.69-23.93-9.42-23.93-20.93,0-12.86,10.32-22.58,28.56-22.58s29.46,9.42,30.51,24.97h-12.41c-.9-8.52-7.03-14.21-18.39-14.21-10.47,0-15.4,4.78-15.4,11.22,0,5.68,3.74,8.97,14.21,10.77l11.66,2.09c14.65,2.69,22.73,9.87,22.73,21.83Z"/>
+    </g>
+    <g>
+      <path class="suitsbooks1cwh321a-cls-1" d="M155.06,145.38v7.06h-6.05v-52.03h6.67v19c2.79-4.57,7.37-7.06,13.26-7.06,10.47,0,17.44,8.06,17.44,20.62s-6.98,20.62-17.44,20.62c-6.36,0-11.16-2.95-13.88-8.22ZM179.48,132.98c0-8.92-4.5-14.73-11.71-14.73s-12.25,5.81-12.25,14.73,4.96,14.73,12.25,14.73,11.71-5.81,11.71-14.73Z"/>
+      <path class="suitsbooks1cwh321a-cls-1" d="M192.29,132.98c0-12.48,7.6-20.62,19.15-20.62s19.15,8.14,19.15,20.62-7.52,20.62-19.15,20.62-19.15-8.14-19.15-20.62ZM223.68,132.98c0-8.92-4.81-14.73-12.25-14.73s-12.25,5.81-12.25,14.73,4.88,14.73,12.25,14.73,12.25-5.81,12.25-14.73Z"/>
+      <path class="suitsbooks1cwh321a-cls-1" d="M236.31,132.98c0-12.48,7.6-20.62,19.15-20.62s19.15,8.14,19.15,20.62-7.52,20.62-19.15,20.62-19.15-8.14-19.15-20.62ZM267.71,132.98c0-8.92-4.81-14.73-12.25-14.73s-12.25,5.81-12.25,14.73,4.88,14.73,12.25,14.73,12.25-5.81,12.25-14.73Z"/>
+      <path class="suitsbooks1cwh321a-cls-1" d="M296.77,133.45l-7.91,8.22v10.78h-6.43v-52.03h6.43v33.35l19.15-20.23h8.14l-10.47,11.16c-1.32,1.39-1.47,2.71-.62,4.26l12.48,23.49h-7.44l-9.61-18.45c-.93-1.78-2.33-1.94-3.72-.54Z"/>
+      <path class="suitsbooks1cwh321a-cls-1" d="M353.27,141.74c0,7.21-6.05,11.86-15.74,11.86-10.62,0-17.06-5.5-17.29-13.72h6.2c.62,4.81,4.03,8.06,11.01,8.06,5.58,0,9.07-2.17,9.07-6.36,0-3.18-2.09-4.81-6.82-5.66l-5.89-1.01c-8.22-1.4-12.4-4.88-12.4-10.85,0-6.67,5.35-11.71,14.81-11.71s15.27,4.88,15.82,12.95h-6.43c-.47-4.42-3.64-7.36-9.54-7.36-5.43,0-7.99,2.48-7.99,5.81,0,2.95,1.94,4.65,7.37,5.58l6.05,1.09c7.6,1.4,11.78,5.12,11.78,11.32Z"/>
+    </g>
+  </g>
+</svg></a>
+    <ul>
+      <li><a href="#diensten">Diensten</a></li>
+      <li><a href="#tarieven">Tarieven</a></li>
+      <li><a href="#vragen">Vragen</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="small">© 2026 Suits Books, onderdeel van SF Global BV</p>
+  </div>
+</footer>
+
+<script>
+  // Contactadres voor aanvragen. Vervang door het echte adres voordat de site live gaat.
+  const CONTACT_EMAIL = "info@example.com";
+
+  document.querySelectorAll("[data-plan]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const select = document.getElementById("pakket");
+      const plan = el.dataset.plan;
+      [...select.options].forEach((o) => { o.selected = o.text === plan; });
+    });
+  });
+
+  const form = document.getElementById("contact-form");
+  const status = document.getElementById("form-status");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const naam = form.naam.value.trim();
+    const email = form.email.value.trim();
+    if (!naam || !email || !form.email.checkValidity()) {
+      status.textContent = "Vul je naam en een geldig e-mailadres in.";
+      (naam ? form.email : form.naam).focus();
+      return;
+    }
+    const body = [
+      `Naam: ${naam}`,
+      `Bedrijf: ${form.bedrijf.value.trim()}`,
+      `E-mail: ${email}`,
+      `Telefoon: ${form.telefoon.value.trim()}`,
+      `Rechtsvorm: ${form.rechtsvorm.value}`,
+      `Pakket: ${form.pakket.value}`,
+      "",
+      form.bericht.value.trim()
+    ].join("\n");
+    const subject = `Kennismaking aanvragen: ${form.bedrijf.value.trim() || naam}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    status.textContent = "Je mailprogramma opent met je aanvraag. Verstuur de mail en we nemen binnen één werkdag contact op.";
+  });
+</script>
+</body>
+</html>
