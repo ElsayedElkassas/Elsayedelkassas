@@ -1,0 +1,217 @@
+{
+  "client": "kj_ecommerce",
+  "company": "KJ ECOMMERCE LIMITED",
+  "odoo": {
+    "url": "https://sfuk-016-kj-ecommerce.odoo.com",
+    "db": "sfuk-016-kj-ecommerce",
+    "username_env": "ODOO_USERNAME",
+    "api_key_env": "ODOO_API_KEY"
+  },
+  "company_facts": {
+    "company_number": "16620817",
+    "incorporation_date": "2025-08-01",
+    "year_end": "08-31",
+    "first_accounts_end": "2026-08-31",
+    "currency": "GBP",
+    "source": "Companies House overview page and Odoo fiscal year (2025-08-01 to 2026-08-31)",
+    "purchases_email": "purchases@sfuk-016-kj-ecommerce.odoo.com"
+  },
+  "accounts": {
+    "suspense": "120002",
+    "transfer": "122001",
+    "fx": "770000",
+    "fx_journal_code": "EXCH"
+  },
+  "monthly_exclude_accounts": [
+    "791000",
+    "122001",
+    "770000",
+    "234000"
+  ],
+  "monthly_exclude_patterns": [
+    "^Fee for ",
+    "^Exchanged to "
+  ],
+  "duplicate_window_days": 1,
+  "transfer_window_days": 3,
+  "transfer_tolerance_gbp": 0.05,
+  "fx_tolerance_pct": 2,
+  "transfer_patterns": [
+    "^Exchanged to ",
+    "^To (GBP|EUR|USD|PLN|SEK) ",
+    "^From (GBP|EUR|USD|PLN|SEK) "
+  ],
+  "rules": [
+    {
+      "name": "Transaction fee",
+      "pattern": "^Fee for |- fee$",
+      "account": "791000",
+      "direction": "out"
+    },
+    {
+      "name": "Revolut plan",
+      "pattern": "^Company .*plan fee",
+      "account": "791000",
+      "direction": "out"
+    },
+    {
+      "name": "Shopify payout",
+      "pattern": "shopify",
+      "account": "200",
+      "direction": "in"
+    },
+    {
+      "name": "Stripe payout",
+      "pattern": "^Payment from Stripe",
+      "account": "200",
+      "direction": "in"
+    },
+    {
+      "name": "Stripe debit",
+      "pattern": "STRIPE-",
+      "account": "200",
+      "direction": "out"
+    },
+    {
+      "name": "Shopify charge",
+      "pattern": "^Shopify\\*",
+      "account": "485",
+      "direction": "out"
+    },
+    {
+      "name": "Meta (Facebook Ads)",
+      "pattern": "^Facebk",
+      "account": "400"
+    },
+    {
+      "name": "Dailyfulfill",
+      "pattern": "dailyfulfill",
+      "account": "310",
+      "direction": "out"
+    },
+    {
+      "name": "Reevol (Maxdropship)",
+      "pattern": "^Reevol",
+      "account": "310"
+    },
+    {
+      "name": "Mutual Union",
+      "pattern": "mutual ?union",
+      "account": "310"
+    },
+    {
+      "name": "Suits Finance UK",
+      "pattern": "suits finance uk",
+      "account": "401",
+      "direction": "out"
+    },
+    {
+      "name": "Prism Miami",
+      "pattern": "prism\\.miami",
+      "account": "412"
+    },
+    {
+      "name": "Whop Ecommaster",
+      "pattern": "whop\\*ecommaster",
+      "account": "412"
+    },
+    {
+      "name": "Wise US Inc",
+      "pattern": "^(To )?Wise\\b",
+      "account": "702000",
+      "direction": "out"
+    },
+    {
+      "name": "Monthly retainer",
+      "pattern": "^To .*Ecommerce Invoice No\\.",
+      "account": "210000",
+      "direction": "out",
+      "partner_id": 66
+    },
+    {
+      "name": "ElevenLabs",
+      "pattern": "elevenlabs",
+      "account": "485"
+    },
+    {
+      "name": "Google Workspace / One",
+      "pattern": "google ?\\*?(workspace|one|google\\*one|g1)",
+      "account": "485"
+    },
+    {
+      "name": "Namecheap",
+      "pattern": "name-?cheap",
+      "account": "485"
+    },
+    {
+      "name": "Makeugc.ai",
+      "pattern": "makeugc",
+      "account": "485"
+    },
+    {
+      "name": "Grok xAI",
+      "pattern": "grok",
+      "account": "485"
+    },
+    {
+      "name": "Anthropic (Claude)",
+      "pattern": "anthropic|claude",
+      "account": "485"
+    },
+    {
+      "name": "vmake.ai",
+      "pattern": "vmake",
+      "account": "485"
+    },
+    {
+      "name": "Maxfusion Ai",
+      "pattern": "maxfusion",
+      "account": "485"
+    },
+    {
+      "name": "Kie Ai",
+      "pattern": "^kie ai",
+      "account": "485"
+    },
+    {
+      "name": "Suno Inc.",
+      "pattern": "^suno",
+      "account": "485"
+    },
+    {
+      "name": "Miro",
+      "pattern": "miro\\.com",
+      "account": "485"
+    },
+    {
+      "name": "ICO",
+      "pattern": "^ico\\b",
+      "account": "485"
+    },
+    {
+      "name": "Time Doctor (Paddle)",
+      "pattern": "timedoctor",
+      "account": "485"
+    },
+    {
+      "name": "Gorgias",
+      "pattern": "^gorgias",
+      "account": "485"
+    },
+    {
+      "name": "OpenAI",
+      "pattern": "openai",
+      "account": "485"
+    },
+    {
+      "name": "Klaviyo",
+      "pattern": "klaviyo",
+      "account": "485"
+    },
+    {
+      "name": "Funnelish",
+      "pattern": "funnelish",
+      "account": "485"
+    }
+  ]
+}
