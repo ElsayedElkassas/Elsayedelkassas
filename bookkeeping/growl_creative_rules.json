@@ -1,0 +1,83 @@
+{
+  "client": "growl_creative",
+  "company": {
+    "name": "GROWL CREATIVE LTD.",
+    "companies_house_number": "16388594",
+    "currency": "GBP",
+    "incorporation_date": "2025-04-15",
+    "year_end": "04-30",
+    "first_accounts_end": "2026-04-30"
+  },
+  "odoo": {
+    "url": "https://sfuk-014-growl-creative.odoo.com",
+    "db": "sfuk-014-growl-creative",
+    "username": "elsayed@suitsfinance.com"
+  },
+  "accounts": {
+    "suspense": "120002",
+    "transfer": "122001",
+    "fx": "770000",
+    "bank_fees": "791000",
+    "directors_loan": "835"
+  },
+  "partners": {
+    "director": "Mr Maxim Goncharov"
+  },
+  "transfer_patterns": [
+    "^exchanged to ",
+    "^to eur ",
+    "^to gbp ",
+    "^to usd ",
+    "^transfer revolut ",
+    "^transfer to main"
+  ],
+  "transfer_pair_days": 2,
+  "transfer_pair_tolerance_pct": 5,
+  "large_amount_gbp": 1000,
+  "rules": [
+    {"match": "fee for ", "dir": "out", "account": "791000", "partner": "revolut", "note": "Revolut fees on exchanges and card payments"},
+    {"match": "company pro plan fee", "dir": "out", "account": "791000", "partner": "revolut"},
+    {"match": "partial return of initial capital", "dir": "out", "account": "835", "partner": "Mr Maxim Goncharov", "note": "Repayment of director's money"},
+
+    {"match": "anthropic", "dir": "out", "account": "485", "partner": "Anthropic, PBC", "bill_first": true},
+    {"match": "claude.ai", "dir": "out", "account": "485", "partner": "Anthropic, PBC"},
+    {"match": "google", "dir": "out", "account": "485", "partner": "Google Commerce Limited", "bill_first": true},
+    {"match": "cloudflare", "dir": "out", "account": "485", "partner": "Cloudflare", "bill_first": true},
+    {"match": "hubstaff", "dir": "out", "account": "485", "partner": "Hubstaff.com", "bill_first": true},
+    {"match": "mpp", "dir": "out", "account": "485", "partner": "MPP Networks Ltd", "bill_first": true},
+    {"match": "atlassian", "dir": "out", "account": "485", "partner": "Atlassian Pty Ltd", "bill_first": true},
+    {"match": "bitwarden", "dir": "out", "account": "485", "partner": "Bitwarden Inc", "bill_first": true},
+    {"match": "signwell", "dir": "out", "account": "485", "partner": "Signwell", "bill_first": true},
+    {"match": "wetracked", "dir": "out", "account": "485", "partner": "wetracked.io", "bill_first": true},
+    {"match": "reamaze", "dir": "out", "account": "485", "partner": "Reamaze.com", "bill_first": true},
+    {"match": "perplexity", "dir": "out", "account": "485", "partner": "Perplexity AI, Inc", "bill_first": true},
+    {"match": "openai", "dir": "out", "account": "485", "partner": "OpenAI, LLC", "bill_first": true},
+    {"match": "funnelish", "dir": "out", "account": "485", "partner": "Funnelish", "bill_first": true},
+    {"match": "namecheap", "dir": "out", "account": "485", "partner": "Namecheap, Inc"},
+    {"match": "airalo", "dir": "out", "account": "485", "partner": "Airalo"},
+    {"match": "higgsfield", "dir": "out", "account": "485", "partner": "Higgsfield Inc."},
+    {"match": "shopify", "dir": "out", "account": "426", "partner": "Shopify International Limited", "bill_first": true},
+    {"match": "krispcall", "dir": "out", "account": "429", "partner": "Krispcall", "note": "Client asked for General Expenses (22-11-2026)"},
+    {"match": "yollacalls", "dir": "out", "account": "429", "note": "Client asked for General Expenses (22-11-2026)"},
+
+    {"match": "suits finance", "dir": "out", "account": "412", "bill_first": true},
+    {"match": "sfuk-", "dir": "out", "account": "412", "bill_first": true},
+    {"match": "hadassa", "dir": "out", "account": "477", "partner": "Hadassa Faith Dorado", "bill_first": true},
+    {"match": "roas trading", "dir": "in", "account": "400", "partner": "ROAS TRADING B.V", "note": "Refund of ad wallet, user decision 21-12-2026"},
+    {"match": "to roas", "dir": "out", "account": "400", "partner": "ROAS TRADING B.V", "bill_first": true},
+    {"match": "nsdl", "dir": "in", "account": "200", "partner": "NSDL LIMITED", "bill_first": true},
+
+    {"match": "clipan", "dir": "out", "account": "429", "partner": "Clipan"},
+    {"match": "a & g", "dir": "out", "account": "429", "partner": "A & G"},
+    {"match": "heide statie", "dir": "out", "account": "429", "partner": "Heide Statie", "note": "Business dinners, user decision 18-12-2026"},
+    {"match": "media markt", "dir": "out", "account": "750600", "note": "Office supplies, user decision 21-12-2026"},
+    {"match": "mediamarkt", "dir": "out", "account": "750600"},
+
+    {"match": "lab9", "dir": "out", "account": "835", "partner": "Mr Maxim Goncharov", "note": "Private, user decision 21-12-2026"},
+    {"match": "sicily by car", "dir": "out", "account": "835", "partner": "Mr Maxim Goncharov", "note": "Car costs are private: no company car"},
+    {"match": "car hire", "dir": "out", "account": "835", "partner": "Mr Maxim Goncharov", "note": "Car costs are private: no company car"},
+    {"match": "qpark", "dir": "out", "account": "835", "partner": "Mr Maxim Goncharov", "note": "Car costs are private: no company car"},
+    {"match": "q park", "dir": "out", "account": "835", "partner": "Mr Maxim Goncharov", "note": "Car costs are private: no company car"},
+    {"match": "parking", "dir": "out", "account": "835", "partner": "Mr Maxim Goncharov", "note": "Car costs are private: no company car"}
+  ]
+}
