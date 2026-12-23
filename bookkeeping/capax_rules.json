@@ -1,0 +1,38 @@
+{
+  "company": "CAPAX LTD",
+  "database": "sfuk-005-capax",
+  "company_currency": "GBP",
+  "incorporation_date": "2025-03-26",
+  "year_end": "03-31",
+  "first_accounts_period": ["2025-03-26", "2026-03-31"],
+  "accounts": {
+    "suspense": {"code": "120002", "id": 171},
+    "transfer": {"code": "122001", "id": 176, "name": "Funds in Transit"},
+    "fx": {"code": "770000", "id": 152}
+  },
+  "transfer_patterns": [
+    "exchanged to",
+    "transfer to main",
+    "transfer revolut",
+    "sending capital to my other business account"
+  ],
+  "payee_rules": [
+    {"match": "^fee for ",              "account": "791000", "id": 156, "note": "Revolut card FX fee"},
+    {"match": "fee-transfer",           "account": "791000", "id": 156, "note": "Wise transfer fee"},
+    {"match": "plan fee",               "account": "791000", "id": 156, "note": "Revolut plan fee"},
+    {"match": "kickbot",                "account": "234000", "id": 179, "note": "Director's Loan (private tips)"},
+    {"match": "nsdl",                   "account": "310",    "id": 187},
+    {"match": "mpp\\*",                 "account": "400",    "id": 189},
+    {"match": "payment from shopify",   "account": "200",    "id": 186, "note": "Shopify payout"},
+    {"match": "shopify\\*",             "account": "485",    "id": 194, "note": "Shopify bill"},
+    {"match": "zendesk",                "account": "485",    "id": 194},
+    {"match": "anthropic",              "account": "485",    "id": 194},
+    {"match": "atlassian",              "account": "485",    "id": 194},
+    {"match": "openai",                 "account": "485",    "id": 194},
+    {"match": "obsidian",               "account": "485",    "id": 194},
+    {"match": "paddle",                 "account": "485",    "id": 194},
+    {"match": "nova ecommerce|0888",    "account": "690",    "id": 196, "note": "CC Ecommerce Clearing, still under review"},
+    {"match": "creative editor",        "account": "702000", "id": 129, "note": "freelancer; check for double payment of same invoice"}
+  ],
+  "skip_rules_when": "same payment_ref and amount already booked before (possible double payment): leave on suspense and ask"
+}
