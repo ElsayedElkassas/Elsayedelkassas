@@ -1,0 +1,212 @@
+{
+  "client": "ADAMBARA LTD",
+  "odoo": {
+    "url": "https://sfuk-054-adambara-ltd.odoo.com",
+    "db": "sfuk-054-adambara-ltd",
+    "uid": 19
+  },
+  "company_currency": "GBP",
+  "company": {
+    "companies_house_number": "17190993",
+    "incorporation_date": "2026-04-30",
+    "accounting_reference_date": "04-30",
+    "first_accounts_made_up_to": "2027-04-30",
+    "note": "Companies House year end is 30 April. Odoo fiscal year is set to 31 December. Update accounting_reference_date if the year end is shortened with AA01."
+  },
+  "accounts": {
+    "suspense": "120002",
+    "transfer": "122001",
+    "fx": "770000"
+  },
+  "exclude_from_month_list": [
+    "791000",
+    "791100",
+    "791200",
+    "791300",
+    "122001",
+    "770000",
+    "234000"
+  ],
+  "duplicate_check": {
+    "min_amount_gbp": 20,
+    "days": 3
+  },
+  "transfer_match": {
+    "days": 3,
+    "tolerance_pct": 3.0,
+    "tolerance_min_gbp": 2.0
+  },
+  "own_names": [
+    "ADAMBARA LTD",
+    "NEXARO GROUP"
+  ],
+  "transfer_patterns": [
+    "^exchanged to ",
+    "^topped up account",
+    "general currency conversion",
+    "^converted .* to ",
+    "general card deposit",
+    "general card withdrawal",
+    "^paypal \\*",
+    "^paypal\\*"
+  ],
+  "rules": [
+    {
+      "name": "Bank fees (fee lines)",
+      "match": [
+        "^fee for ",
+        "^fee ",
+        "fee-transfer",
+        "fee-balance",
+        "wise charges",
+        "plan fee",
+        "paypal code"
+      ],
+      "account": "791000"
+    },
+    {
+      "name": "PayPal fees",
+      "match": [
+        "^paypal fee"
+      ],
+      "account": "791300"
+    },
+    {
+      "name": "PayPal sales",
+      "match": [
+        "^express checkout payment"
+      ],
+      "account": "400030",
+      "sign": "in",
+      "journals": [
+        "PAYP",
+        "PAYE",
+        "PAYU"
+      ]
+    },
+    {
+      "name": "Shopify payout via Stripe",
+      "match": [
+        "stripe.*shopify"
+      ],
+      "account": "123310"
+    },
+    {
+      "name": "Shopify payouts",
+      "match": [
+        "shopify inc"
+      ],
+      "account": "123310",
+      "sign": "in"
+    },
+    {
+      "name": "Stripe payouts (EUR)",
+      "match": [
+        "stripe"
+      ],
+      "account": "123300",
+      "sign": "in",
+      "journals": [
+        "REVE"
+      ]
+    },
+    {
+      "name": "COGS suppliers",
+      "match": [
+        "muxue trade",
+        "nsdl limited",
+        "wjy limited",
+        "zhennan lu"
+      ],
+      "account": "500000"
+    },
+    {
+      "name": "Advertising",
+      "match": [
+        "roas trading",
+        "bestfulfill",
+        "bestads",
+        "lossus"
+      ],
+      "account": "600000"
+    },
+    {
+      "name": "Consulting",
+      "match": [
+        "ecom ?liberty"
+      ],
+      "account": "761000"
+    },
+    {
+      "name": "Accounting",
+      "match": [
+        "suits finance"
+      ],
+      "account": "760100"
+    },
+    {
+      "name": "Company formation",
+      "match": [
+        "1st ?formations"
+      ],
+      "account": "751400"
+    },
+    {
+      "name": "Contractors / freelancers",
+      "match": [
+        "jan mark bedonia",
+        "charlene viluan valerio",
+        "joshua (joril madeja )?mallari",
+        "juliana mahri serrano"
+      ],
+      "account": "702100"
+    },
+    {
+      "name": "Software and subscriptions",
+      "match": [
+        "openai",
+        "chatgpt",
+        "hubstaff",
+        "mpp networks",
+        "wetracked",
+        "funnelish",
+        "veed",
+        "gethookd",
+        "afterlib",
+        "placeit",
+        "envato",
+        "adtruffle",
+        "canva",
+        "onlinejobs",
+        "^shopify\\*",
+        "scfls",
+        "name-?cheap",
+        "adspower",
+        "vpn\\*",
+        "claude\\.ai",
+        "sunflower tech"
+      ],
+      "account": "751000",
+      "sign": "out"
+    },
+    {
+      "name": "Software refunds",
+      "match": [
+        "hubstaff",
+        "placeit",
+        "envato"
+      ],
+      "account": "751000",
+      "sign": "in"
+    },
+    {
+      "name": "Director's loan (Adam Baranyi)",
+      "match": [
+        "adam baranyi",
+        "baranyi adam",
+        "auto top.?up"
+      ],
+      "account": "234000"
+    }
+  ]
+}
