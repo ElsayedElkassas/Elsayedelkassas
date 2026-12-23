@@ -1,0 +1,257 @@
+{
+  "client": "chevanti",
+  "company": "CHEVANTI LTD",
+  "odoo": {
+    "url": "https://sfuk-006-chevanti.odoo.com",
+    "db": "sfuk-006-chevanti",
+    "username": "elsayed@suitsfinance.com",
+    "api_key_env": "ODOO_API_KEY"
+  },
+  "company_facts": {
+    "company_number": "16495335",
+    "incorporation_date": "2025-06-04",
+    "year_end": "06-30",
+    "currency": "GBP",
+    "source": "Companies House overview page and Odoo fiscal year FY 2025/26 (2025-06-04 to 2026-06-30)",
+    "first_accounts_end": "2026-06-30",
+    "purchases_email": "purchases@sfuk-006-chevanti.odoo.com"
+  },
+  "accounts": {
+    "suspense": "120002",
+    "transfer": "122001",
+    "fx": "770000",
+    "fx_journal_code": "EXCH"
+  },
+  "monthly_exclude_accounts": [
+    "791000",
+    "122001",
+    "770000",
+    "234000"
+  ],
+  "monthly_exclude_patterns": [
+    "^Fee for ",
+    "^Exchanged to ",
+    "^Transfer to ",
+    "^Transfer Revolut"
+  ],
+  "duplicate_window_days": 1,
+  "transfer_window_days": 3,
+  "transfer_patterns": [
+    "^Exchanged to ",
+    "^Transfer to Main to recover negative balance",
+    "^Transfer Revolut ",
+    "^To Revolut ",
+    "^From Revolut "
+  ],
+  "rules": [
+    {
+      "name": "Shopify payouts",
+      "pattern": "^Payment from Shopify Inc",
+      "direction": "in",
+      "account": "200"
+    },
+    {
+      "name": "Market Big LLC / Ecomliberty",
+      "pattern": "Market Big",
+      "direction": "in",
+      "account": "200"
+    },
+    {
+      "name": "Stripe debits (refunds/chargebacks)",
+      "pattern": "^Stripe STRIPE-",
+      "direction": "out",
+      "account": "200"
+    },
+    {
+      "name": "Bank fees on transfers and card payments",
+      "pattern": "^Fee for ",
+      "direction": "out",
+      "account": "791000"
+    },
+    {
+      "name": "Revolut plan fee",
+      "pattern": "^Company .*plan fee",
+      "direction": "out",
+      "account": "791000"
+    },
+    {
+      "name": "Muxue Trade (stock)",
+      "pattern": "MUXUE TRADE",
+      "direction": "out",
+      "account": "310"
+    },
+    {
+      "name": "NSDL Limited (stock)",
+      "pattern": "NSDL LIMITED",
+      "direction": "out",
+      "account": "310"
+    },
+    {
+      "name": "Ceed Media",
+      "pattern": "Ceed Media",
+      "direction": "out",
+      "account": "400"
+    },
+    {
+      "name": "Suits Finance",
+      "pattern": "SUITS FINANCE",
+      "direction": "out",
+      "account": "401"
+    },
+    {
+      "name": "Shopify subscription",
+      "pattern": "^Shopify\\*",
+      "direction": "out",
+      "account": "485"
+    },
+    {
+      "name": "Anthropic",
+      "pattern": "^Anthropic",
+      "account": "485"
+    },
+    {
+      "name": "OpenAI",
+      "pattern": "^Openai",
+      "account": "485"
+    },
+    {
+      "name": "Klaviyo",
+      "pattern": "^Klaviyo",
+      "account": "485"
+    },
+    {
+      "name": "Krispcall",
+      "pattern": "krispcall",
+      "account": "485"
+    },
+    {
+      "name": "Google One / Workspace",
+      "pattern": "^Google",
+      "account": "485"
+    },
+    {
+      "name": "MPP",
+      "pattern": "^Mpp\\*",
+      "account": "485"
+    },
+    {
+      "name": "Higgsfield",
+      "pattern": "Higgsfield",
+      "account": "485"
+    },
+    {
+      "name": "Bolt.eu",
+      "pattern": "bolt\\.eu",
+      "account": "485"
+    },
+    {
+      "name": "Supabase",
+      "pattern": "^Supabase",
+      "account": "485"
+    },
+    {
+      "name": "Octo Browser",
+      "pattern": "^octo browser",
+      "account": "485"
+    },
+    {
+      "name": "Gethookd",
+      "pattern": "GETHOOKD",
+      "account": "485"
+    },
+    {
+      "name": "Vercel",
+      "pattern": "^Vercel",
+      "account": "485"
+    },
+    {
+      "name": "MNM",
+      "pattern": "^Mnm",
+      "account": "485"
+    },
+    {
+      "name": "Atlassian",
+      "pattern": "^Atlassian",
+      "account": "485"
+    },
+    {
+      "name": "Revolut expenses app",
+      "pattern": "^Expenses app charges",
+      "account": "485"
+    },
+    {
+      "name": "Cloudflare",
+      "pattern": "^Cloudflare",
+      "account": "485"
+    },
+    {
+      "name": "Proxy-cheap",
+      "pattern": "proxy-cheap",
+      "account": "485"
+    },
+    {
+      "name": "Funnelish",
+      "pattern": "^Funnelish",
+      "account": "485"
+    },
+    {
+      "name": "IPR",
+      "pattern": "^Ipr\\*",
+      "account": "485"
+    },
+    {
+      "name": "Nodemaven",
+      "pattern": "^Nodemaven",
+      "account": "485"
+    },
+    {
+      "name": "Adspower",
+      "pattern": "^Adspower",
+      "direction": "out",
+      "account": "485"
+    },
+    {
+      "name": "Private: Zafaran",
+      "pattern": "^Zafaran",
+      "direction": "out",
+      "account": "234000"
+    },
+    {
+      "name": "Private: Uber",
+      "pattern": "^Uber",
+      "direction": "out",
+      "account": "234000"
+    },
+    {
+      "name": "Private: Rest Paul",
+      "pattern": "^Rest Paul",
+      "direction": "out",
+      "account": "234000"
+    },
+    {
+      "name": "Private: Turbo",
+      "pattern": "^Turbo$",
+      "direction": "out",
+      "account": "234000"
+    },
+    {
+      "name": "Private: Leienpaleis",
+      "pattern": "^Leienpaleis",
+      "direction": "out",
+      "account": "234000"
+    },
+    {
+      "name": "Private: Kfs",
+      "pattern": "^Kfs ",
+      "direction": "out",
+      "account": "234000"
+    },
+    {
+      "name": "Private: Uniqlo",
+      "pattern": "^Uniqlo",
+      "direction": "out",
+      "account": "234000"
+    }
+  ],
+  "transfer_tolerance_gbp": 0.05
+}
