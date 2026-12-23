@@ -1,5 +1,7 @@
 # OZAP LIMITED: booking rules (Odoo)
 
+> The machine-readable rules used by the daily run are in `bookkeeping/ozap_rules.json`. That file is leading. Add new payees there.
+
 Read this first before booking anything for OZAP.
 
 ## Connection

@@ -1,0 +1,306 @@
+{
+  "client": "OZAP LIMITED",
+  "odoo": {
+    "url": "https://sfuk-051-ozap-limited.odoo.com",
+    "db": "sfuk-051-ozap-limited",
+    "uid": 20,
+    "api_key_env": "ODOO_API_KEY"
+  },
+  "company": {
+    "currency": "GBP",
+    "incorporation_date": "2025-02-11",
+    "year_end": "02-28",
+    "first_accounts_period": [
+      "2025-02-11",
+      "2026-02-28"
+    ],
+    "purchases_email": "purchases@sfuk-051-ozap-limited.odoo.com",
+    "vat_registered": false,
+    "client_first_name": "Zsofia"
+  },
+  "accounts": {
+    "suspense": "120002",
+    "transfer": "122001",
+    "fx": "770000",
+    "bank_fees": "791000",
+    "directors_loan": [
+      "110500",
+      "210300"
+    ],
+    "payable": "210000"
+  },
+  "journals": {
+    "Revolut GBP": {
+      "account": "120005",
+      "currency": "GBP"
+    },
+    "Revolut USD": {
+      "account": "120006",
+      "currency": "USD"
+    },
+    "Revolut EUR": {
+      "account": "120007",
+      "currency": "EUR"
+    },
+    "PayPal (Zsofia)": {
+      "account": "120100",
+      "currency": "GBP"
+    }
+  },
+  "own_account_markers": [
+    "exchanged to",
+    "exchanged from",
+    "balance migration",
+    "to gbp",
+    "to eur",
+    "to usd",
+    "from gbp",
+    "from eur",
+    "from usd",
+    "ozap limited (own",
+    "revolut transfer"
+  ],
+  "rules": [
+    {
+      "pattern": "^fee for",
+      "account": "791000",
+      "partner": null,
+      "note": "All Revolut 'Fee for ...' lines are bank fees"
+    },
+    {
+      "pattern": "stripe payments",
+      "account": "400000",
+      "partner": null,
+      "sign": "in"
+    },
+    {
+      "pattern": "nsdl",
+      "account": "500000",
+      "partner": "NSDL Limited"
+    },
+    {
+      "pattern": "muxue",
+      "account": "500000",
+      "partner": "MUXUE TRADE LIMITED"
+    },
+    {
+      "pattern": "cjdropshipping|cj dropshipping",
+      "account": "500000",
+      "partner": "CJ Dropshipping"
+    },
+    {
+      "pattern": "roas trading",
+      "account": "600000",
+      "partner": "ROAS Trading B.V."
+    },
+    {
+      "pattern": "pinterest",
+      "account": "600000",
+      "partner": "Pinterest"
+    },
+    {
+      "pattern": "klaviyo",
+      "account": "600000",
+      "partner": "Klaviyo Inc."
+    },
+    {
+      "pattern": "lossus",
+      "account": "600000",
+      "partner": "Lossus Marketing LLC"
+    },
+    {
+      "pattern": "shopify",
+      "account": "751100",
+      "partner": "Shopify"
+    },
+    {
+      "pattern": "veed",
+      "account": "751100",
+      "partner": "Veed Limited"
+    },
+    {
+      "pattern": "paddle|timedoctor",
+      "account": "751100",
+      "partner": "Paddle.net (Timedoctor)"
+    },
+    {
+      "pattern": "mpp\\*",
+      "account": "751100",
+      "partner": "Mpp"
+    },
+    {
+      "pattern": "reamaze",
+      "account": "751100",
+      "partner": "Reamaze"
+    },
+    {
+      "pattern": "higgsfield",
+      "account": "751100",
+      "partner": "Higgsfield Inc."
+    },
+    {
+      "pattern": "openai|chatgpt",
+      "account": "751100",
+      "partner": "OpenAI"
+    },
+    {
+      "pattern": "krispcall",
+      "account": "751100",
+      "partner": "KrispCall"
+    },
+    {
+      "pattern": "name-?cheap",
+      "account": "751100",
+      "partner": "Namecheap"
+    },
+    {
+      "pattern": "canva",
+      "account": "751100",
+      "partner": "Canva"
+    },
+    {
+      "pattern": "godaddy",
+      "account": "751100",
+      "partner": "GoDaddy"
+    },
+    {
+      "pattern": "grok|xai",
+      "account": "751100",
+      "partner": "xAI (Grok)"
+    },
+    {
+      "pattern": "capcut",
+      "account": "751100",
+      "partner": "CapCut"
+    },
+    {
+      "pattern": "gethookd",
+      "account": "751100",
+      "partner": "Gethookd"
+    },
+    {
+      "pattern": "octo browser",
+      "account": "751100",
+      "partner": "Octo Browser"
+    },
+    {
+      "pattern": "sm\\.nord",
+      "account": "751100",
+      "partner": "Sm.nord"
+    },
+    {
+      "pattern": "funnelish",
+      "account": "751100",
+      "partner": "Funnelish"
+    },
+    {
+      "pattern": "didi",
+      "account": "751000",
+      "partner": "Didi"
+    },
+    {
+      "pattern": "plan fee|revolut business fee",
+      "account": "791000",
+      "partner": "Revolut Business"
+    },
+    {
+      "pattern": "suits finance",
+      "account": "751300",
+      "partner": "Suits Finance UK Ltd"
+    },
+    {
+      "pattern": "1stformations|1st formations",
+      "account": "751300",
+      "partner": "1st Formations"
+    },
+    {
+      "pattern": "estenatura|basiq",
+      "account": "751400",
+      "partner": "BASIQ LTD"
+    },
+    {
+      "pattern": "gotogate",
+      "account": "850000",
+      "partner": "Gotogate (Supersaver Travel B.V.)"
+    },
+    {
+      "pattern": "market big",
+      "account": "810000",
+      "partner": "Market Big LLC"
+    },
+    {
+      "pattern": "durr e adan",
+      "account": "702100",
+      "partner": "Durr E Adan"
+    },
+    {
+      "pattern": "arriane",
+      "account": "702100",
+      "partner": "Arriane Paradero"
+    },
+    {
+      "pattern": "marjhurie",
+      "account": "702100",
+      "partner": "Marjhurie Q. Tizon"
+    },
+    {
+      "pattern": "marjohn",
+      "account": "702100",
+      "partner": "Marjohn Lasagas"
+    },
+    {
+      "pattern": "nina eimerine",
+      "account": "702100",
+      "partner": "Nina Eimerine O. Rubilla"
+    },
+    {
+      "pattern": "junaid",
+      "account": "702100",
+      "partner": "Junaid Ahmed"
+    },
+    {
+      "pattern": "ronakben",
+      "account": "702100",
+      "partner": "Ronakben Patel"
+    },
+    {
+      "pattern": "mahnoor",
+      "account": "702100",
+      "partner": "Mahnoor Bashir"
+    },
+    {
+      "pattern": "onlinejobs",
+      "account": "702100",
+      "partner": "Onlinejobsph"
+    },
+    {
+      "pattern": "zsofia baksa inv-",
+      "account": "702200",
+      "partner": "Zsofia Baksa"
+    },
+    {
+      "pattern": "zsofia.*loan back|zsofia.*repayment",
+      "account": "110500",
+      "partner": "Zsofia Baksa",
+      "sign": "in"
+    }
+  ],
+  "ask_always": [
+    "zsofia baksa (?!inv-)"
+  ],
+  "large_amount_gbp": 2500,
+  "duplicates_ok": [
+    "stripe payments",
+    "^fee for",
+    "nsdl",
+    "muxue",
+    "roas trading"
+  ],
+  "protected_accounts": [
+    "110500",
+    "210300",
+    "122001",
+    "120002",
+    "770000"
+  ]
+}
