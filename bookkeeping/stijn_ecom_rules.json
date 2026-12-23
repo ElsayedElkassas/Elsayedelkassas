@@ -1,0 +1,203 @@
+{
+  "client": "STIJN E-COM LTD",
+  "odoo": {
+    "url": "https://sfuk-025-stijn-e-com.odoo.com",
+    "db": "sfuk-025-stijn-e-com",
+    "username": "elsayed@suitsfinance.com"
+  },
+  "company": {
+    "companies_house_number": "17051945",
+    "incorporation_date": "2026-02-24",
+    "first_accounts_end": "2027-02-28",
+    "year_end_day_month": "28-02",
+    "currency": "GBP",
+    "note": "Client stopped dropshipping in Dec 2026. Strike off agreed (SFUK-1636)."
+  },
+  "accounts": {
+    "suspense": "120002",
+    "transfer": "122001",
+    "exchange": "770000",
+    "bank_fees": "791000",
+    "directors_loan": "234000"
+  },
+  "month_list_exclude_accounts": [
+    "791000",
+    "122001",
+    "770000",
+    "234000",
+    "835"
+  ],
+  "transfer_patterns": [
+    "exchanged to ",
+    "transfer revolut ",
+    "-> revolut ",
+    "-> usd clearing"
+  ],
+  "transfer_max_days": 3,
+  "transfer_tolerance_pct": 2.0,
+  "transfer_tolerance_gbp": 1.0,
+  "duplicate_window_days": 5,
+  "large_amount_gbp": 5000,
+  "rules": [
+    {
+      "match": "fee for ",
+      "direction": "out",
+      "account": "791000",
+      "partner": "Fee",
+      "allow_same_amount": true
+    },
+    {
+      "match": "company pro plan fee",
+      "direction": "out",
+      "account": "791000",
+      "partner": "Fee",
+      "allow_same_amount": true
+    },
+    {
+      "match": "dayone fulfillment",
+      "direction": "out",
+      "account": "310",
+      "partner": "DAYONE FULFILLMENT CO.,LIMITED",
+      "supplier": "DayOne Fulfillment"
+    },
+    {
+      "match": "facebk",
+      "direction": "out",
+      "account": "600000",
+      "partner": null,
+      "allow_same_amount": true,
+      "supplier": "Facebook (Meta)"
+    },
+    {
+      "match": "christine may velasco cereno",
+      "direction": "out",
+      "account": "477",
+      "partner": "Christine May Velasco Cereno",
+      "supplier": "Christine May Velasco Cereno"
+    },
+    {
+      "match": "payment from stijn cindy mark gelderland",
+      "direction": "in",
+      "account": "234000",
+      "partner": null,
+      "allow_same_amount": true
+    },
+    {
+      "match": "stijn e-com",
+      "direction": null,
+      "account": "835",
+      "partner": "Stijn E-Com"
+    },
+    {
+      "match": "whop*exposcale",
+      "direction": "out",
+      "account": "600000",
+      "partner": null,
+      "supplier": "Exposcale (via Whop)"
+    },
+    {
+      "match": "exposcale agency",
+      "direction": "out",
+      "account": "600000",
+      "partner": "Exposcale",
+      "supplier": "Exposcale"
+    },
+    {
+      "match": "whop*lasso",
+      "direction": "out",
+      "account": "485",
+      "partner": null,
+      "supplier": "Lasso (via Whop)"
+    },
+    {
+      "match": "payment from whop inc",
+      "direction": "in",
+      "account": "200",
+      "partner": null,
+      "allow_same_amount": true
+    },
+    {
+      "match": "payment from masspay holdings",
+      "direction": "in",
+      "account": "200",
+      "partner": null,
+      "allow_same_amount": true
+    },
+    {
+      "match": "payment from shopify inc",
+      "direction": "in",
+      "account": "200",
+      "partner": "Shopify",
+      "allow_same_amount": true
+    },
+    {
+      "match": "shopify*",
+      "direction": "out",
+      "account": "485",
+      "partner": null,
+      "supplier": "Shopify"
+    },
+    {
+      "match": "trendtrack",
+      "direction": "out",
+      "account": "485",
+      "partner": null,
+      "supplier": "Trendtrack"
+    },
+    {
+      "match": "suits finance uk",
+      "direction": "out",
+      "account": "412",
+      "partner": "SUITS FINANCE UK LTD",
+      "supplier": "Suits Finance UK Ltd"
+    },
+    {
+      "match": "airwallex (uk) limited wallet refund",
+      "direction": "in",
+      "account": "600000",
+      "partner": null
+    },
+    {
+      "match": "paddle.net",
+      "direction": "out",
+      "account": "485",
+      "partner": "Paddle.com Market Ltd",
+      "supplier": "Paddle (Poky)"
+    },
+    {
+      "match": "skool.com",
+      "direction": "out",
+      "account": "485",
+      "partner": null,
+      "supplier": "Skool"
+    },
+    {
+      "match": "hubstaff",
+      "direction": "out",
+      "account": "485",
+      "partner": "Hubstaff",
+      "supplier": "Hubstaff"
+    },
+    {
+      "match": "easy scale media",
+      "direction": "out",
+      "account": "600000",
+      "partner": "EasyScale Media",
+      "supplier": "Easy Scale Media"
+    },
+    {
+      "match": "onlinejobsph",
+      "direction": null,
+      "account": "485",
+      "partner": "Onlinejobsph",
+      "supplier": "OnlineJobs.ph"
+    },
+    {
+      "match": "flizz",
+      "direction": "out",
+      "account": "600000",
+      "partner": "Flizz ApS",
+      "supplier": "Flizz ApS"
+    }
+  ]
+}
