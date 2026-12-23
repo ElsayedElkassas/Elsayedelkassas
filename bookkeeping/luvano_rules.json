@@ -1,0 +1,453 @@
+{
+  "client": "luvano",
+  "company": "LUVANO LTD",
+  "odoo_url": "https://sfuk-019-luvano.odoo.com",
+  "odoo_db": "sfuk-019-luvano",
+  "company_currency": "GBP",
+  "incorporation_date": "2025-03-05",
+  "year_end": "03-31",
+  "first_accounts_end": "2026-03-31",
+  "purchases_email": "purchases@sfuk-019-luvano.odoo.com",
+  "accounts": {
+    "suspense": "120002",
+    "transfer": "122001",
+    "fx": "770000",
+    "bank_fees": "791000",
+    "directors_loan": [
+      "234000",
+      "970",
+      "980"
+    ]
+  },
+  "fx_journal_code": "MISC",
+  "transfer_patterns": [
+    "conversion-",
+    "conversion (",
+    "transfer worldfirst",
+    "transfer revolut",
+    "conversion gbp",
+    "conversion eur",
+    "conversion usd",
+    "rate: "
+  ],
+  "transfer_max_gap_days": 3,
+  "transfer_max_gbp_diff_pct": 3.0,
+  "large_amount_gbp": 5000,
+  "_rules_note": "First match wins. 'match' is a case-insensitive substring of the bank description or partner name. 'direction' is in, out or any. Precedent counts come from bank lines up to 31-10-2026. 'allow_repeats': true skips the double-payment check for payees that charge the same amount several times a day.",
+  "rules": [
+    {
+      "match": "payment fee",
+      "direction": "out",
+      "account": "791000",
+      "label": "WorldFirst payment fee",
+      "precedent": 190
+    },
+    {
+      "match": "bank fee",
+      "direction": "out",
+      "account": "791000",
+      "label": "Bank fee",
+      "precedent": 33
+    },
+    {
+      "match": "cash reward",
+      "direction": "in",
+      "account": "260",
+      "label": "WorldFirst cash reward",
+      "precedent": 15
+    },
+    {
+      "match": "cashback",
+      "direction": "in",
+      "account": "260",
+      "label": "Cashback",
+      "precedent": 3
+    },
+    {
+      "match": "shopify inc",
+      "direction": "in",
+      "account": "201",
+      "label": "Shopify payout",
+      "precedent": 300
+    },
+    {
+      "match": "stripe payments",
+      "direction": "in",
+      "account": "200",
+      "label": "Stripe payout",
+      "precedent": 100
+    },
+    {
+      "match": "collection-stripe",
+      "direction": "in",
+      "account": "200",
+      "label": "Stripe payout",
+      "precedent": 3
+    },
+    {
+      "match": "cc ecommerce solutions",
+      "direction": "out",
+      "account": "400",
+      "label": "NOVA ad account top-up (match open bill first)",
+      "precedent": 59
+    },
+    {
+      "match": "adrevival",
+      "direction": "out",
+      "account": "400",
+      "label": "AdRevival ads",
+      "precedent": 4
+    },
+    {
+      "match": "dejavnost oglasevalskih",
+      "direction": "out",
+      "account": "400",
+      "label": "Jaka Kranjc s.p. advertising",
+      "precedent": 7
+    },
+    {
+      "match": "fulfilment pros",
+      "direction": "out",
+      "account": "310",
+      "label": "Fulfilment Pros stock",
+      "precedent": 65
+    },
+    {
+      "match": "winning supply",
+      "direction": "out",
+      "account": "310",
+      "label": "Winning supply chain stock",
+      "precedent": 3
+    },
+    {
+      "match": "nsdl",
+      "direction": "out",
+      "account": "310",
+      "label": "NSDL stock",
+      "precedent": 21
+    },
+    {
+      "match": "suits finance",
+      "direction": "out",
+      "account": "401",
+      "label": "Suits Finance accountancy",
+      "precedent": 11
+    },
+    {
+      "match": "regijski poslovni",
+      "direction": "out",
+      "account": "469",
+      "label": "Office rent",
+      "precedent": 6
+    },
+    {
+      "match": "kirby jaleen",
+      "direction": "out",
+      "account": "477",
+      "label": "VA salary Kirby",
+      "precedent": 9
+    },
+    {
+      "match": "daina jane manalo",
+      "direction": "out",
+      "account": "477",
+      "label": "VA salary Daina",
+      "precedent": 7
+    },
+    {
+      "match": "leonardo emilio",
+      "direction": "out",
+      "account": "477",
+      "label": "Salary Leonardo",
+      "precedent": 4
+    },
+    {
+      "match": "justinejndr",
+      "direction": "out",
+      "account": "477",
+      "label": "VA salary Justine",
+      "precedent": 4
+    },
+    {
+      "match": "justine",
+      "direction": "out",
+      "account": "477",
+      "label": "VA salary Justine",
+      "precedent": 6
+    },
+    {
+      "match": "ainah franz",
+      "direction": "out",
+      "account": "477",
+      "label": "VA salary Ainah",
+      "precedent": 2
+    },
+    {
+      "match": "payoneer",
+      "direction": "out",
+      "account": "311",
+      "label": "Payoneer VA fees",
+      "precedent": 7
+    },
+    {
+      "match": "ecomliberty consulting",
+      "direction": "out",
+      "account": "412",
+      "label": "Ecomliberty consulting",
+      "precedent": 5
+    },
+    {
+      "match": "whop*adrevival",
+      "direction": "out",
+      "account": "400",
+      "label": "AdRevival via Whop",
+      "precedent": 1
+    },
+    {
+      "match": "whop*ecomliberty",
+      "direction": "out",
+      "account": "485",
+      "label": "Ecomliberty community",
+      "precedent": 9
+    },
+    {
+      "match": "whop*context",
+      "direction": "out",
+      "account": "485",
+      "label": "Whop subscription",
+      "precedent": 1
+    },
+    {
+      "match": "shopify*",
+      "direction": "out",
+      "account": "485",
+      "label": "Shopify apps/plan",
+      "precedent": 70
+    },
+    {
+      "match": "fal features",
+      "direction": "out",
+      "account": "485",
+      "label": "Features & Labels (charges several times a day, that is normal)",
+      "precedent": 47,
+      "allow_repeats": true
+    },
+    {
+      "match": "krispcall",
+      "direction": "out",
+      "account": "485",
+      "label": "KrispCall",
+      "precedent": 26
+    },
+    {
+      "match": "elevenlabs",
+      "direction": "out",
+      "account": "485",
+      "label": "ElevenLabs",
+      "precedent": 11
+    },
+    {
+      "match": "funnelish",
+      "direction": "out",
+      "account": "485",
+      "label": "Funnelish",
+      "precedent": 26
+    },
+    {
+      "match": "reamaze",
+      "direction": "out",
+      "account": "485",
+      "label": "Re:amaze",
+      "precedent": 13
+    },
+    {
+      "match": "render.com",
+      "direction": "out",
+      "account": "485",
+      "label": "Render",
+      "precedent": 3
+    },
+    {
+      "match": "adspower",
+      "direction": "out",
+      "account": "485",
+      "label": "AdsPower",
+      "precedent": 6
+    },
+    {
+      "match": "jotform",
+      "direction": "out",
+      "account": "485",
+      "label": "JotForm",
+      "precedent": 7
+    },
+    {
+      "match": "name-cheap",
+      "direction": "out",
+      "account": "485",
+      "label": "Namecheap",
+      "precedent": 9
+    },
+    {
+      "match": "namecheap",
+      "direction": "out",
+      "account": "485",
+      "label": "Namecheap",
+      "precedent": 1
+    },
+    {
+      "match": "anthropic",
+      "direction": "out",
+      "account": "485",
+      "label": "Claude",
+      "precedent": 7
+    },
+    {
+      "match": "claude.ai",
+      "direction": "out",
+      "account": "485",
+      "label": "Claude",
+      "precedent": 5
+    },
+    {
+      "match": "openai",
+      "direction": "out",
+      "account": "485",
+      "label": "ChatGPT",
+      "precedent": 8
+    },
+    {
+      "match": "chatgpt",
+      "direction": "out",
+      "account": "485",
+      "label": "ChatGPT",
+      "precedent": 7
+    },
+    {
+      "match": "envato",
+      "direction": "out",
+      "account": "485",
+      "label": "Envato",
+      "precedent": 8
+    },
+    {
+      "match": "google one",
+      "direction": "out",
+      "account": "485",
+      "label": "Google One",
+      "precedent": 10
+    },
+    {
+      "match": "google*g1",
+      "direction": "out",
+      "account": "485",
+      "label": "Google AI",
+      "precedent": 1
+    },
+    {
+      "match": "gethookd",
+      "direction": "out",
+      "account": "485",
+      "label": "Gethookd",
+      "precedent": 11
+    },
+    {
+      "match": "trendtrack",
+      "direction": "out",
+      "account": "485",
+      "label": "TrendTrack",
+      "precedent": 3
+    },
+    {
+      "match": "wetracked",
+      "direction": "out",
+      "account": "485",
+      "label": "WeTracked",
+      "precedent": 6
+    },
+    {
+      "match": "klaviyo",
+      "direction": "out",
+      "account": "485",
+      "label": "Klaviyo",
+      "precedent": 21
+    },
+    {
+      "match": "lovable",
+      "direction": "out",
+      "account": "485",
+      "label": "Lovable",
+      "precedent": 3
+    },
+    {
+      "match": "afterlib",
+      "direction": "out",
+      "account": "485",
+      "label": "Afterlib",
+      "precedent": 9
+    },
+    {
+      "match": "windscribe",
+      "direction": "out",
+      "account": "485",
+      "label": "Windscribe VPN",
+      "precedent": 1
+    },
+    {
+      "match": "octo browser",
+      "direction": "out",
+      "account": "485",
+      "label": "Octo Browser",
+      "precedent": 5
+    },
+    {
+      "match": "harmonyoo",
+      "direction": "out",
+      "account": "485",
+      "label": "Harmonyoo",
+      "precedent": 2
+    },
+    {
+      "match": "artlist",
+      "direction": "out",
+      "account": "485",
+      "label": "Artlist",
+      "precedent": 1
+    },
+    {
+      "match": "heygen",
+      "direction": "out",
+      "account": "485",
+      "label": "HeyGen",
+      "precedent": 1
+    },
+    {
+      "match": "creem.io",
+      "direction": "out",
+      "account": "485",
+      "label": "Creem",
+      "precedent": 1
+    },
+    {
+      "match": "dropispy",
+      "direction": "out",
+      "account": "485",
+      "label": "Dropispy",
+      "precedent": 1
+    },
+    {
+      "match": "anstrex",
+      "direction": "out",
+      "account": "485",
+      "label": "Anstrex",
+      "precedent": 1
+    },
+    {
+      "match": "blackbird",
+      "direction": "out",
+      "account": "463",
+      "label": "BlackBird secure browsing",
+      "precedent": 4
+    }
+  ]
+}
