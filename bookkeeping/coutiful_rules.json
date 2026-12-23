@@ -1,0 +1,81 @@
+{
+  "client": "coutiful",
+  "company": "COUTIFUL LIMITED",
+  "company_currency": "GBP",
+  "odoo_db": "sfuk-027-coutiful",
+  "fiscal": {
+    "incorporation_date": "2025-08-14",
+    "first_year_end": "2026-08-31",
+    "year_end_month": 8,
+    "year_end_day": 31
+  },
+  "accounts": {
+    "bank_suspense": "120002",
+    "parked_suspense": "120099",
+    "transfer": "122001",
+    "exchange": "770000",
+    "creditors": "210000",
+    "bank_fees": "791000",
+    "directors_loan": "835"
+  },
+  "exchange_journal_id": 11,
+  "tolerances": {
+    "transfer_days": 3,
+    "transfer_gbp_pct": 0.03,
+    "bill_match_pct": 0.04,
+    "bill_days_before": 10,
+    "bill_days_after": 45,
+    "writeoff_max_gbp": 5.0,
+    "duplicate_days": 2,
+    "large_amount_gbp": 5000
+  },
+  "transfer_patterns": [
+    "^To Coutiful Limited",
+    "Topped up account",
+    "^Transfer Revolut",
+    "^Exchanged to",
+    "^Exchanged from",
+    "^Exchange (GBP|EUR|USD)"
+  ],
+  "rules": [
+    {"pattern": "^Payment from Stripe", "account": "200", "partner_id": null, "note": "Stripe payouts (sales)"},
+    {"pattern": "^Fee for |FEE-TRANSFER", "account": "791000", "partner_id": null, "note": "Revolut FX fees and Wise transfer fees"},
+    {"pattern": "plan fee|Expenses app charges", "account": "791000", "partner_id": null, "note": "Revolut plan fees"},
+
+    {"pattern": "Klaviyo", "account": "485", "partner_id": 89, "note": "software"},
+    {"pattern": "neon\\.tech", "account": "485", "partner_id": 87, "note": "software"},
+    {"pattern": "Vercel", "account": "485", "partner_id": 66, "note": "software"},
+    {"pattern": "Anthropic", "account": "485", "partner_id": 29, "note": "software"},
+    {"pattern": "Canva", "account": "485", "partner_id": 26, "note": "software"},
+    {"pattern": "yay\\.com", "account": "485", "partner_id": 32, "note": "software"},
+    {"pattern": "Openai", "account": "485", "partner_id": 33, "note": "software"},
+    {"pattern": "Shopify", "account": "485", "partner_id": 24, "note": "Shopify subscription (not sales)"},
+    {"pattern": "Higgsfield", "account": "485", "partner_id": 34, "note": "software"},
+    {"pattern": "^Funnelish", "account": "485", "partner_id": 92, "note": "software"},
+    {"pattern": "Google.*one|Google\\*one", "account": "485", "partner_id": 31, "note": "Google One storage"},
+    {"pattern": "Missive", "account": "485", "partner_id": 91, "note": "software"},
+    {"pattern": "elevenlabs", "account": "485", "partner_id": 81, "note": "software"},
+    {"pattern": "wetracked", "account": "485", "partner_id": 30, "note": "software"},
+    {"pattern": "Capcut", "account": "485", "partner_id": 88, "note": "software"},
+    {"pattern": "Name-?Cheap", "account": "485", "partner_id": 28, "note": "domains"},
+    {"pattern": "^Scfls|^Adtruffle", "account": "485", "partner_id": 101, "note": "AdTruffle software"},
+
+    {"pattern": "Electronic Commerce Consulting", "account": "400", "partner_id": 102, "note": "ECCS marketing services (bills normally follow)"},
+    {"pattern": "MUXUE TRADE", "account": "400", "partner_id": 107, "note": "advertising fees (bills normally follow)"},
+    {"pattern": "FUB HK", "account": "400", "partner_id": 106, "note": "MALU Agency, Meta ad top-ups (bills normally follow)"},
+    {"pattern": "RetenlyLab", "account": "400", "partner_id": 103, "note": "email marketing (bills normally follow)"},
+
+    {"pattern": "pitche-FB", "account": "790", "partner_id": 74, "note": "freelancer"},
+    {"pattern": "FB- VA jason", "account": "790", "partner_id": 76, "note": "freelancer"},
+    {"pattern": "FB- VA Airon", "account": "790", "partner_id": 77, "note": "freelancer"},
+    {"pattern": "^email-VA", "account": "790", "partner_id": 75, "note": "freelancer"},
+    {"pattern": "FB launcher VA", "account": "790", "partner_id": 105, "note": "freelancer"},
+    {"pattern": "VD-img", "account": "790", "partner_id": 104, "note": "freelancer"},
+    {"pattern": "creatives editor", "account": "790", "partner_id": 80, "note": "freelancer"},
+
+    {"pattern": "Post Office|Royal Mail|Princh|Tg Jones|London Borough Of Hill", "account": "429", "partner_id": null, "note": "postage, printing, small office costs"}
+  ],
+  "ask_patterns": [
+    {"pattern": "amazon", "note": "has been both private and business before"}
+  ]
+}
