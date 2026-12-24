@@ -251,6 +251,12 @@
       "pattern": "^Uniqlo",
       "direction": "out",
       "account": "234000"
+    },
+    {
+      "name": "Private: Waagstuk",
+      "pattern": "Waagstuk",
+      "account": "234000",
+      "direction": "out"
     }
   ],
   "transfer_tolerance_gbp": 0.05
