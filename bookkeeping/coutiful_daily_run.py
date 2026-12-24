@@ -34,10 +34,14 @@ RULES_FILE = os.path.join(HERE, "coutiful_rules.json")
 def norm(ref):
     """Payee key: lowercase, no reference numbers or punctuation."""
     ref = (ref or "").lower()
-    ref = re.sub(r"(fee-)?transfer-\d+", " ", ref)
+    # keep "fee" so a Wise fee line never becomes precedent for its transfer
+    ref = re.sub(r"fee-transfer-\d+", " fee ", ref)
+    ref = re.sub(r"transfer-\d+", " ", ref)
     ref = re.sub(r"[0-9]+", " ", ref)
     ref = re.sub(r"[^a-z]+", " ", ref)
-    return " ".join(ref.split()[:4])
+    words = ref.split()
+    key = " ".join(words[:4])
+    return key + " fee" if "fee" in words[4:] else key
 
 
 class Run:
