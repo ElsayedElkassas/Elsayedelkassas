@@ -72,6 +72,7 @@
     {"pattern": "FB launcher VA", "account": "790", "partner_id": 105, "note": "freelancer"},
     {"pattern": "VD-img", "account": "790", "partner_id": 104, "note": "freelancer"},
     {"pattern": "creatives editor", "account": "790", "partner_id": 80, "note": "freelancer"},
+    {"pattern": "VD editor", "account": "790", "partner_id": null, "note": "freelancer (video editor VA), confirmed 24-12-2026"},
 
     {"pattern": "Post Office|Royal Mail|Princh|Tg Jones|London Borough Of Hill", "account": "429", "partner_id": null, "note": "postage, printing, small office costs"}
   ],
